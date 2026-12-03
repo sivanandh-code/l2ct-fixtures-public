@@ -1,0 +1,1 @@
+#!/bin/shtest -f /tmp/pe30-neverexit 1
