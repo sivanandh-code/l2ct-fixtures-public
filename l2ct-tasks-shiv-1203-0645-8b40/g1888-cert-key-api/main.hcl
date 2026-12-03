@@ -1,0 +1,53 @@
+resource "lab" "main" {
+  title       = "G1888 author-set private key"
+  description = "A valid lab plus an external_certificate whose computed private_key is set (certificates.hcl)"
+
+  settings {
+    theme = "modern-dark"
+  }
+
+  layout = resource.layout.default
+
+  content {
+    chapter "chapter_one" {
+      title = "Chapter One"
+
+      page "page_one" {
+        reference = resource.page.page_one
+      }
+    }
+  }
+}
+
+resource "layout" "default" {
+  column {
+    tab "shell" {
+      title  = "Shell"
+      target = resource.terminal.shell
+    }
+  }
+}
+
+resource "page" "page_one" {
+  title = "Page One"
+  file  = "instructions/page01.md"
+}
+
+resource "terminal" "shell" {
+  target = resource.container.shell
+  shell  = "/bin/bash"
+}
+
+resource "container" "shell" {
+  network {
+    id = resource.network.main
+  }
+
+  image {
+    name = "ubuntu:24.04"
+  }
+}
+
+resource "network" "main" {
+  subnet = "10.0.0.0/16"
+}
