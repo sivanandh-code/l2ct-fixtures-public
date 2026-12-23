@@ -11,7 +11,7 @@ resource "lab" "l2ct" {
     chapter "main" {
       title = "Tasks"
       page "p01" {
-        title     = "Step 1"
+        title     = "Step 1 (v2)"
         reference = resource.page.p01
       }
     }
@@ -33,14 +33,14 @@ resource "layout" "main" {
 }
 
 resource "terminal" "shell" {
-  target = resource.container.c1
+  target = resource.container.c9
 }
 
 resource "network" "net" {
   subnet = "10.0.0.0/24"
 }
 
-resource "container" "c1" {
+resource "container" "c9" {
   image {
     name = "ubuntu:24.04"
   }
@@ -50,7 +50,7 @@ resource "container" "c1" {
 }
 
 resource "page" "p01" {
-  title = "Step 1"
+  title = "Step 1 (v2)"
   file  = "instructions/p01.md"
   activities = {
     t01 = resource.task.l105
