@@ -1,15 +1,20 @@
 resource "lab" "l2ct" {
-  title       = "baseline"
-  description = "l2ct-tasks fixture baseline. Generated; do not edit by hand."
+  title       = "sn-idle"
+  description = "l2ct-tasks fixture sn-idle (lab sessions). Generated; do not edit by hand."
   layout      = resource.layout.main
   settings {
     timelimit {
-      duration = "45m"
+      duration = "15m"
+    }
+    idle {
+      enabled      = true
+      timeout      = "3m"
+      show_warning = true
     }
   }
   content {
     chapter "main" {
-      title = "Tasks"
+      title = "Session"
       page "p01" {
         title     = "Step 1"
         reference = resource.page.p01
@@ -52,21 +57,4 @@ resource "container" "c1" {
 resource "page" "p01" {
   title = "Step 1"
   file  = "instructions/p01.md"
-  activities = {
-    t01 = resource.task.ok
-  }
-}
-
-resource "task" "ok" {
-  description = "Baseline: passes"
-  success_message = "Well done"
-  config {
-    target = resource.container.c1
-  }
-  condition "c1" {
-    description = "passes"
-    check {
-      script = "scripts/ok.sh"
-    }
-  }
 }
