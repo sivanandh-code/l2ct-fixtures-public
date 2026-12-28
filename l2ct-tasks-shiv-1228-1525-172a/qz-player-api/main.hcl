@@ -14,10 +14,6 @@ resource "lab" "l2ct" {
         title     = "QZ-P01 reload with one right answer"
         reference = resource.page.p01
       }
-      page "p02" {
-        title     = "QZ-P02 fill in the blanks"
-        reference = resource.page.p02
-      }
       page "p03" {
         title     = "QZ-P03 numeric field cleared"
         reference = resource.page.p03
@@ -29,6 +25,10 @@ resource "lab" "l2ct" {
       page "p05" {
         title     = "QZ-P05 multiple choice after a reload"
         reference = resource.page.p05
+      }
+      page "p02" {
+        title     = "QZ-P02 fill in the blanks"
+        reference = resource.page.p02
       }
     }
   }
@@ -73,14 +73,6 @@ resource "page" "p01" {
   }
 }
 
-resource "page" "p02" {
-  title = "QZ-P02 fill in the blanks"
-  file  = "instructions/p02.md"
-  activities = {
-    p02 = resource.quiz.p02
-  }
-}
-
 resource "page" "p03" {
   title = "QZ-P03 numeric field cleared"
   file  = "instructions/p03.md"
@@ -105,6 +97,14 @@ resource "page" "p05" {
   }
 }
 
+resource "page" "p02" {
+  title = "QZ-P02 fill in the blanks"
+  file  = "instructions/p02.md"
+  activities = {
+    p02 = resource.quiz.p02
+  }
+}
+
 resource "quiz" "p01" {
   questions = [
     resource.single_choice_question.p01_single,
@@ -121,17 +121,6 @@ resource "single_choice_question" "p01_single" {
 resource "text_answer_question" "p01_text" {
   question = "Type the opposite of cold."
   answer   = "hot"
-}
-
-resource "quiz" "p02" {
-  questions = [
-    resource.fill_in_the_blanks_question.p02_blanks,
-  ]
-}
-
-resource "fill_in_the_blanks_question" "p02_blanks" {
-  question = "The {BLANK} command copies files and {BLANK} moves them."
-  answer   = ["cp", "mv"]
 }
 
 resource "quiz" "p03" {
@@ -167,4 +156,15 @@ resource "multiple_choice_question" "p05_multi" {
   question    = "Select every colour."
   answer      = ["red", "blue"]
   distractors = ["dog", "cat"]
+}
+
+resource "quiz" "p02" {
+  questions = [
+    resource.fill_in_the_blanks_question.p02_blanks,
+  ]
+}
+
+resource "fill_in_the_blanks_question" "p02_blanks" {
+  question = "The {BLANK} command copies files and {BLANK} moves them."
+  answer   = ["cp", "mv"]
 }
